@@ -1,0 +1,17 @@
+PyMuPDF>=1.23.0
+PySide6>=6.6.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+spacy>=3.7.0
+pytesseract>=0.3.10
+Pillow>=10.0.0
+Jinja2>=3.1.0
+PyYAML>=6.0
+structlog>=23.2.0
+
+# Dev dependencies
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-qt>=4.2.0
+ruff>=0.1.0
+mypy>=1.7.0

@@ -1,0 +1,104 @@
+# PDF Anonymizer Configuration
+# ============================
+
+# Detection policy mode: strict | balanced | conservative
+# strict: aggressive anonymization, minimize false negatives
+# balanced: good trade-off between privacy and readability
+# conservative: only high-confidence detections
+policy_mode: balanced
+
+# Language settings
+language: it
+
+# OCR settings
+ocr:
+  enabled: true
+  # Only run OCR on pages/regions without reliable native text
+  adaptive: true
+  language: ita
+  # Minimum confidence to trust OCR output (0-100)
+  min_confidence: 40
+  # DPI for rendering pages before OCR
+  dpi: 300
+
+# Detection settings
+detection:
+  # Enable/disable individual detector types
+  patterns_enabled: true
+  ner_enabled: true
+  # LLM fallback (disabled by default, requires external service)
+  llm_enabled: false
+
+  # Entity types to detect
+  entity_types:
+    - PERSON
+    - ADDRESS
+    - EMAIL
+    - PHONE
+    - CODICE_FISCALE
+    - PARTITA_IVA
+    - IBAN
+    - DATE_OF_BIRTH
+    - PLACE_OF_BIRTH
+    - LICENSE_PLATE
+    - DOCUMENT_NUMBER
+    - POLICY_NUMBER
+
+  # Minimum confidence thresholds per policy mode
+  thresholds:
+    strict: 0.3
+    balanced: 0.5
+    conservative: 0.7
+
+# Redaction settings
+redaction:
+  # Visual style: black_box | colored_box | placeholder_text
+  style: black_box
+  # Color for redaction boxes (RGB 0-1)
+  color: [0, 0, 0]
+  # Show entity type label on redacted area
+  show_label: false
+  # Placeholder text template (used if style is placeholder_text)
+  placeholder_template: "[{entity_type}]"
+  # Enable pseudonymization (consistent fake replacement)
+  pseudonymize: false
+
+# Verification settings
+verification:
+  # Always verify after redaction
+  enabled: true
+  # Re-extract text from output and check for leaks
+  check_text_leaks: true
+  # Check metadata for sensitive content
+  check_metadata: true
+  # Check annotations
+  check_annotations: true
+  # Check form fields
+  check_form_fields: true
+
+# Reporting settings
+reporting:
+  # Generate JSON report
+  json_report: true
+  # Generate HTML report
+  html_report: true
+  # Include original text samples in report (for audit)
+  include_samples: true
+
+# Output settings
+output:
+  # Output directory (relative to input file if not absolute)
+  directory: output
+  # Suffix for anonymized files
+  suffix: _anonymized
+  # Create subdirectory per batch run
+  batch_subdirectory: true
+
+# Logging settings
+logging:
+  level: INFO
+  # Log to file
+  file_enabled: true
+  file_path: logs/anonymizer.log
+  # Structured JSON logging
+  structured: true
